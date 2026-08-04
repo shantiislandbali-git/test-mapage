@@ -1,6 +1,33 @@
 ---
 name: emil-design-eng
-description: This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.
+description: |
+  This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.
+triggers:
+  - "emil kowalski"
+  - "design engineering"
+  - "UI polish philosophy"
+  - "animation philosophy"
+  - "component design"
+  - "invisible details"
+  - "界面哲学"
+  - "设计工程"
+od:
+  mode: prototype
+  surface: web
+  platform: desktop
+  category: design-engineering
+  upstream: "https://github.com/emilkowalski/skills"
+  source-commit: a47903a06a05d2e24c483bd8961c85969a51a494
+  preview:
+    type: markdown
+  craft:
+    requires:
+      - animation-discipline
+      - accessibility-baseline
+      - typography
+      - anti-ai-slop
+  example_prompt: |
+    Help me build interfaces that feel right — consult Emil Kowalski's design engineering philosophy for animation decisions, component building, CSS mastery, and the invisible details that compound into great software.
 ---
 
 # Design Engineering
@@ -45,7 +72,7 @@ When reviewing UI code, you MUST use a markdown table with Before/After columns.
 | `transform: scale(0)` | `transform: scale(0.95); opacity: 0` | Nothing in the real world appears from nothing |
 | `ease-in` on dropdown | `ease-out` with custom curve | `ease-in` feels sluggish; `ease-out` gives instant feedback |
 | No `:active` state on button | `transform: scale(0.97)` on `:active` | Buttons must feel responsive to press |
-| `transform-origin: center` on popover | `transform-origin: var(--transform-origin)` | Popovers should scale from their trigger (not modals — modals stay centered) |
+| `transform-origin: center` on popover | `transform-origin: var(--radix-popover-content-transform-origin)` | Popovers should scale from their trigger (not modals — modals stay centered) |
 
 Wrong format (never do this):
 
@@ -236,6 +263,11 @@ Start from `scale(0.9)` or higher, combined with opacity. Even a barely-visible 
 Popovers should scale in from their trigger, not from center. The default `transform-origin: center` is wrong for almost every popover. **Exception: modals.** Modals should keep `transform-origin: center` because they are not anchored to a specific trigger — they appear centered in the viewport.
 
 ```css
+/* Radix UI */
+.popover {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
 /* Base UI */
 .popover {
   transform-origin: var(--transform-origin);
@@ -664,7 +696,7 @@ When reviewing UI code, check for:
 | `transition: all`                          | Specify exact properties: `transition: transform 200ms ease-out` |
 | `scale(0)` entry animation                 | Start from `scale(0.95)` with `opacity: 0`                       |
 | `ease-in` on UI element                    | Switch to `ease-out` or custom curve                             |
-| `transform-origin: center` on popover      | Set to trigger location or use Base UI's `var(--transform-origin)` (modals are exempt — keep centered) |
+| `transform-origin: center` on popover      | Set to trigger location or use Radix/Base UI CSS variable (modals are exempt — keep centered) |
 | Animation on keyboard action               | Remove animation entirely                                        |
 | Duration > 300ms on UI element             | Reduce to 150-250ms                                              |
 | Hover animation without media query        | Add `@media (hover: hover) and (pointer: fine)`                  |
