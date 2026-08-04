@@ -1,0 +1,624 @@
+/* KRISHNA // AI REELS — shared styles */
+
+:root {
+  --black: #0a0d0c;
+  --panel: #101f1a;
+  --panel-2: #14251f;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --cream: #f2ece0;
+  --gold: #e8c14d;
+  --gold-dim: #b99a3c;
+  --text: #f5f0e6;
+  --text-dim: #aab4ae;
+  --text-dimmer: #7c8781;
+  --max: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: "Archivo", "Inter", sans-serif;
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 13, 12, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+
+.brand {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.site-header nav a {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.15s ease;
+}
+
+.site-header nav a:hover {
+  color: var(--gold);
+}
+
+/* ---------- eyebrow / labels ---------- */
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 28px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #191305;
+  box-shadow: 0 8px 24px rgba(232, 193, 77, 0.18);
+}
+
+.btn-gold:hover {
+  background: #f0cd63;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(232, 193, 77, 0.28);
+}
+
+.btn-note {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-dimmer);
+}
+
+/* ---------- hero (VHS backdrop, no real photos) ---------- */
+
+.hero {
+  position: relative;
+  padding: 96px 0 88px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 78% 20%, rgba(232, 193, 77, 0.10), transparent 60%),
+    repeating-linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(160deg, #10231c 0%, #0a0d0c 55%, #050705 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: var(--text);
+}
+
+.hero h1 .gold {
+  color: var(--gold);
+  display: block;
+}
+
+.hero .lede {
+  margin-top: 22px;
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  max-width: 560px;
+}
+
+.hero .cta-block {
+  margin-top: 34px;
+}
+
+.vhs-tag {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: rgba(245, 240, 230, 0.35);
+  z-index: 1;
+}
+
+/* ---------- sections ---------- */
+
+section {
+  padding: 88px 0;
+  border-top: 1px solid var(--panel-border);
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-head h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+}
+
+.section-head .lede {
+  margin-top: 16px;
+  color: var(--text-dim);
+  font-size: 1.02rem;
+}
+
+/* ---------- steps (free guide) ---------- */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.step:nth-child(even) .step-media {
+  order: 2;
+}
+
+.step-index {
+  font-family: "Archivo", sans-serif;
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.step h3 {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+
+.step p {
+  color: var(--text-dim);
+}
+
+.step-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  background-size: cover;
+  background-position: center;
+}
+
+.step-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+}
+
+.step-media .frame-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  color: rgba(245, 240, 230, 0.55);
+  letter-spacing: 0.03em;
+}
+
+.frame-01 { background: linear-gradient(150deg, #1c2a24, #0c130f 70%); }
+.frame-02 { background: linear-gradient(150deg, #241b12, #0c0f0d 70%); }
+.frame-03 { background: linear-gradient(150deg, #16211d, #0a0d0c 70%); }
+.frame-04 { background: linear-gradient(150deg, #2a1f2c, #150e18 70%); }
+
+/* ---------- CTA banner ---------- */
+
+.cta-banner {
+  border-top: none;
+  padding: 0 0 96px;
+}
+
+.cta-panel {
+  background: linear-gradient(155deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 56px;
+  max-width: 760px;
+}
+
+.cta-panel .eyebrow-muted {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.cta-panel h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 16px;
+}
+
+.cta-panel .lede {
+  color: var(--text-dim);
+  max-width: 560px;
+  margin-bottom: 30px;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--panel-border);
+  padding: 28px 0;
+}
+
+.site-footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-footer .foot-meta {
+  font-size: 0.78rem;
+  color: var(--text-dimmer);
+}
+
+/* ---------- blueprint page: summary cards ---------- */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.summary-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.summary-card .num {
+  color: var(--gold);
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 26px;
+}
+
+.summary-card p {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+.summary-card p span {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* ---------- spread previews ---------- */
+
+.spreads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.spread {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+}
+
+.spread-page {
+  aspect-ratio: 3 / 4;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.spread-page.dark {
+  background: linear-gradient(160deg, #142520, #0a0f0c);
+}
+
+.spread-page.light {
+  background: linear-gradient(160deg, #efe8d9, #e3dbc7);
+  color: #1a1a15;
+}
+
+.spread-page .tag {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.spread-page.light .tag {
+  color: var(--gold-dim);
+}
+
+.spread-page h4 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.spread-caption {
+  padding: 16px 4px 0;
+}
+
+.spread-caption .cap-num {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.spread-caption p {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+
+/* ---------- workflow grid ---------- */
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.workflow-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 28px 30px;
+  display: flex;
+  gap: 20px;
+}
+
+.workflow-card .num {
+  color: var(--gold);
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.workflow-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.workflow-card p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* ---------- why cards ---------- */
+
+.why-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.why-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 30px 34px;
+}
+
+.why-card h3 {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.why-card p {
+  color: var(--text-dim);
+}
+
+.why-card p.punch {
+  margin-top: 10px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--panel-border);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.faq-item {
+  background: var(--black);
+  padding: 26px 30px;
+}
+
+.faq-item h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+/* ---------- guarantee strip ---------- */
+
+.guarantee {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 36px;
+  background: var(--panel);
+}
+
+.guarantee .eyebrow {
+  margin-bottom: 10px;
+}
+
+.guarantee p {
+  color: var(--text-dim);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 860px) {
+  .step {
+    grid-template-columns: 1fr;
+  }
+  .step:nth-child(even) .step-media {
+    order: 0;
+  }
+  .summary-grid,
+  .spreads,
+  .workflow-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-panel {
+    padding: 36px 26px;
+  }
+  section {
+    padding: 64px 0;
+  }
+  .hero {
+    padding: 72px 0 64px;
+  }
+}
